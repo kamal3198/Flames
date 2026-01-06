@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLAMES Game</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad961);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255, 0, 100, 0.5);
+    font-size: 22px;
+    animation: float 8s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+.anim {
+    font-size: 50px;
+    margin-top: 10px;
+}
+
+/* Animations */
+.hug { animation: hug 1s infinite; }
+@keyframes hug {
+    0%,100% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+}
+
+.heartBeat { animation: beat 1s infinite; }
+@keyframes beat {
+    50% { transform: scale(1.3); }
+}
+
+.rotate { animation: rotate 1.5s infinite linear; }
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.shake { animation: shake 0.3s infinite; }
+@keyframes shake {
+    0%,100% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+}
+
+.bounce { animation: bounce 1s infinite; }
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (4 + Math.random() * 6) + "s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="card">
+    <h1> FLAMES </h1>
+
+    <input type="text" id="n1" placeholder="First Name">
+    <input type="text" id="n2" placeholder="Second Name">
+
+    <button onclick="playFlames()">Check</button>
+
+    <div id="result"></div>
+    <div id="anim"></div>
+</div>
+
+<script>
+function playFlames() {
+
+    let n1 = document.getElementById("n1").value.toLowerCase().replace(/\s/g, "");
+    let n2 = document.getElementById("n2").value.toLowerCase().replace(/\s/g, "");
+
+    if (n1 === "" || n2 === "") {
+        alert("Please enter both names");
+        return;
+    }
+
+    let a1 = n1.split("");
+    let a2 = n2.split("");
+
+    for (let i = 0; i < a1.length; i++) {
+        let idx = a2.indexOf(a1[i]);
+        if (idx !== -1) {
+            a1.splice(i, 1);
+            a2.splice(idx, 1);
+            i--;
+        }
+    }
+
+    let count = a1.length + a2.length;
+    let flames = ["F", "L", "A", "M", "E", "S"];
+
+    while (flames.length > 1) {
+        let idx = (count - 1) % flames.length;
+        flames.splice(idx, 1);
+    }
+
+    let r = flames[0];
+    let text = "";
+    let anim = "";
+
+    if (r === "F") {
+        text = "FRIENDS";
+        anim = "<div class='anim hug'>🤗 🤗</div>";
+    } else if (r === "L") {
+        text = "LOVE";
+        anim = "<div class='anim heartBeat'>❤️ ❤️</div>";
+    } else if (r === "A") {
+        text = "AFFECTION";
+        anim = "<div class='anim heartBeat'> </div>";
+    } else if (r === "M") {
+        text = "MARRIAGE";
+        anim = "<div class='anim rotate'> </div>";
+    } else if (r === "E") {
+        text = "ENEMY";
+        anim = "<div class='anim shake'>  </div>";
+    } else if (r === "S") {
+        text = "SIBLINGS";
+        anim = "<div class='anim bounce'> </div>";
+    }
+
+    document.getElementById("result").innerText = text;
+    document.getElementById("anim").innerHTML = anim;
+}
+</script>
+
+</body>
+</html>
